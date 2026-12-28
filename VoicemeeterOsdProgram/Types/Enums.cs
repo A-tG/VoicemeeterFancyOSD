@@ -24,5 +24,8 @@ public enum StripElements
     EQ,
     Solo,
     Buses,
-    Limiter
+    Limiter,
+    Compressor,
+    Gate,
+    Denoiser
 }

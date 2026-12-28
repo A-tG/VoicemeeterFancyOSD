@@ -40,6 +40,13 @@ partial class OsdContentFactory
         m_vmParams.Add(p);
     }
 
+    private static void MakeEffectParam(EffectContainer effect, string command)
+    {
+        var p = new VoicemeeterNumParam(VoicemeeterApiClient.Api, command);
+        effect.VmParameter = p;
+        m_vmParams.Add(p);
+    }
+
     private static VoicemeeterNumParam GetSelParam(int i, ButtonContainer btnCtn)
     {
         VoicemeeterNumParam p = new(VoicemeeterApiClient.Api, Sel(i));

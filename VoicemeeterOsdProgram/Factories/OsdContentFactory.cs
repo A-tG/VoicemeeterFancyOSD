@@ -125,12 +125,35 @@ public static partial class OsdContentFactory
             MakeLabelParam(strip, i, $"HardIn{i + 1}", StripType.Input);
             MakeFaderParam(strip, i, StripType.Input);
             MakeLimiterParam(strip, i);
+            AddEffects(strip, i);
 
             InitChildElement(strip, strip.FaderCont, StripElements.Fader);
             InitChildElement(strip, strip.LimiterCont, StripElements.Limiter);
 
             osd.MainContent.Children.Add(strip);
         }
+    }
+
+    // Compressor and Gate are available since Banana, Denoiser only in Potato
+    private static void AddEffects(StripControl strip, int stripIndex)
+    {
+        bool isPotato = m_vmProperties.type is VoicemeeterType.Potato or VoicemeeterType.Potato64;
+        if (!isPotato && (m_vmProperties.type != VoicemeeterType.Banana)) return;
+
+        AddEffect(strip, "Comp", StripElements.Compressor, VoicemeeterCommandsFactory.Compressor(stripIndex));
+        AddEffect(strip, "Gate", StripElements.Gate, VoicemeeterCommandsFactory.Gate(stripIndex));
+        if (isPotato)
+        {
+            AddEffect(strip, "Den", StripElements.Denoiser, VoicemeeterCommandsFactory.Denoiser(stripIndex));
+        }
+    }
+
+    private static void AddEffect(StripControl strip, string label, StripElements type, string command)
+    {
+        var effect = new EffectContainer() { Label = label };
+        MakeEffectParam(effect, command);
+        InitChildElement(strip, effect, type);
+        strip.EffectsContainer.Children.Add(effect);
     }
 
     private static StripControl GetOutputStrip(int stripIndex)
