@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Reflection.Metadata;
 using System.Windows;
 using System.Windows.Interop;
 using TopmostApp.Interop;
@@ -23,7 +24,8 @@ public class WindowExt : Window
         {
             SetValue(IsClickThroughProperty, value);
             if (!IsLoaded) return;
-            ToggleClickThrough(true);
+
+            ToggleClickThrough(value);
         }
     }
 
@@ -36,6 +38,7 @@ public class WindowExt : Window
         {
             SetValue(IsHiddenFromTasklistProperty, value);
             if (!IsLoaded) return;
+
             ToggleHideFromTasklist(value);
         }
     }
@@ -52,6 +55,7 @@ public class WindowExt : Window
     {
         var hWnd = Hwnd;
         if (hWnd == IntPtr.Zero) return;
+
         int styles = GetWindowLongPtr(hWnd, (int)GetWindowLongFields.GWL_EXSTYLE).ToInt32();
         if (isEnable)
         {
@@ -72,6 +76,7 @@ public class WindowExt : Window
     {
         var hWnd = Hwnd;
         if (hWnd == IntPtr.Zero) return;
+
         int styles = GetWindowLongPtr(hWnd, (int)GetWindowLongFields.GWL_EXSTYLE).ToInt32();
         if (isEnable)
         {
