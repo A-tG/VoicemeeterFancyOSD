@@ -2,9 +2,12 @@
 using System;
 using System.Diagnostics;
 using System.Windows;
+using System.Windows.Forms.VisualStyles;
+using System.Windows.Media;
 using System.Windows.Threading;
 using VoicemeeterOsdProgram.Core.Types;
 using VoicemeeterOsdProgram.Factories;
+using VoicemeeterOsdProgram.Helpers;
 using VoicemeeterOsdProgram.Interop;
 using VoicemeeterOsdProgram.Options;
 using VoicemeeterOsdProgram.UiControls.OSD;
@@ -47,12 +50,17 @@ public static partial class OsdWindowManager
         var win = new OsdWindow()
         {
             Content = osd,
-            Activatable = false,
-            TopMost = true,
-            IsClickThrough = true,
-            ZBandID = GetTopMostZBandID()
+            //Activatable = false,
+            Topmost = true,
+            WindowStyle = WindowStyle.None,
+            ResizeMode = ResizeMode.NoResize,
+            SizeToContent = SizeToContent.WidthAndHeight,
+            AllowsTransparency = true,
+            Background = new SolidColorBrush(Color.FromArgb(1, 0, 0, 0)),
+            IsHiddenFromTasklist = true,
+            Title = "OsdWindow"
         };
-        win.CreateWindow();
+        win.CreateInBand(GetTopMostZBandID());
         m_window = win;
 
         SetupWaitTimers(options.WaitForVoicemeeterInitialization);

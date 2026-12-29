@@ -30,6 +30,8 @@ public partial class OsdControl : UserControl
         get => m_maxW;
         set
         {
+            if (Scale == 0) return;
+
             var w = value / Scale;
             MainContentWrap.MaxWidth = w;
             MainContent.MaxWidth = w;
@@ -42,6 +44,9 @@ public partial class OsdControl : UserControl
         get => m_maxH;
         set
         {
+            if (Scale == 0) return;
+
+
             MainContentWrap.MaxHeight = value / Scale;
             m_maxH = value;
         }

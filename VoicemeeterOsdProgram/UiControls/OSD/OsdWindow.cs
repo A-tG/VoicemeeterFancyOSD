@@ -12,7 +12,7 @@ using WpfScreenHelper;
 
 namespace VoicemeeterOsdProgram.UiControls.OSD;
 
-public class OsdWindow : BandWindow
+public class OsdWindow : WindowExt
 {
     public Logger Logger;
 
@@ -21,7 +21,7 @@ public class OsdWindow : BandWindow
     private Rect m_workingArea;
     private DoubleAnimation m_fadeOutAnim;
 
-    public OsdWindow() : base()
+    public OsdWindow()
     {
         var anim = new DoubleAnimation()
         {
