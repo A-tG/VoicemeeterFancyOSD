@@ -57,7 +57,7 @@ public static partial class OsdWindowManager
             AllowsTransparency = true,
             Background = new SolidColorBrush(Color.FromArgb(1, 0, 0, 0)),
             IsHiddenFromTasklist = true,
-            Activatable = false,
+            ShowActivated = false,
             Title = "OsdWindow",
             Logger = Globals.Logger
         };
