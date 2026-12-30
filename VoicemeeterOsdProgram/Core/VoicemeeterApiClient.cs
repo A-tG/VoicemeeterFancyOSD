@@ -25,11 +25,10 @@ public static class VoicemeeterApiClient
         AutoReset = true
     };
     private static VoicemeeterType m_type;
-    private static bool m_isIdling;
     private static bool m_isTypeChanging;
     private static bool m_isVmRunning;
     private static bool m_isVmTurningOn;
-    private static Rate m_poolingRate;
+    private static Rate m_pollingRate;
     private static bool m_isInit = false;
 
     private static Logger m_logger = Globals.Logger;
@@ -39,7 +38,7 @@ public static class VoicemeeterApiClient
         AppDomain.CurrentDomain.UnhandledException += (_, _) => Exit();
         Application.Current.Exit += (_, _) => Exit();
 
-        PoolingRate = Rate.Normal;
+        PollingRate = Rate.Normal;
     }
 
     public static async Task InitAsync(int waitTime = 0)
@@ -113,14 +112,14 @@ public static class VoicemeeterApiClient
         }
     }
 
-    public static Rate PoolingRate
+    public static Rate PollingRate
     {
-        get => m_poolingRate;
+        get => m_pollingRate;
         set
         {
-            m_logger?.Log($"VmrApi Client pooling rate is set to: {value}");
+            m_logger?.Log($"VmrApi Client polling rate is set to: {value}");
 
-            m_poolingRate = value;
+            m_pollingRate = value;
             if (IsIdling) return;
 
             double interval = 1000.0 / value switch
@@ -136,26 +135,26 @@ public static class VoicemeeterApiClient
 
     private static bool IsIdling
     {
-        get => m_isIdling;
+        get;
         set
         {
-            if (m_isIdling == value) return;
+            if (field == value) return;
 
             m_logger?.Log($"VmrApi Client is idling: {value}");
 
-            m_isIdling = value;
+            field = value;
             if (value)
             {
-                PoolingInterval = 1000;
+                PollingInterval = 1000;
             }
             else
             {
-                PoolingRate = m_poolingRate;
+                PollingRate = m_pollingRate;
             }
         }
     }
 
-    private static double PoolingInterval
+    private static double PollingInterval
     {
         get => m_loopTimer.Interval;
         set => m_loopTimer.Interval = value;
@@ -216,7 +215,7 @@ public static class VoicemeeterApiClient
     public static void Exit()
     {
 
-        System.Diagnostics.Debug.WriteLine("Exiting VMRAPI");
+        System.Diagnostics.Debug.WriteLine("Exiting VmrApi");
         m_loopTimer?.Stop();
         Api?.Logout();
     }

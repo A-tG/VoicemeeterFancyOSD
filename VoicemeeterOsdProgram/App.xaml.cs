@@ -39,8 +39,8 @@ public partial class App : Application
         OptionsStorage.Program.RenderMode = RenderOptions.ProcessRenderMode;
         OptionsStorage.Program.RenderModeChanged += (_, val) => RenderOptions.ProcessRenderMode = val;
 
-        VoicemeeterApiClient.PoolingRate = OptionsStorage.Voicemeeter.ApiPollingRate;
-        OptionsStorage.Voicemeeter.ApiPollingRateChanged += (_, val) => VoicemeeterApiClient.PoolingRate = val;
+        VoicemeeterApiClient.PollingRate = OptionsStorage.Voicemeeter.ApiPollingRate;
+        OptionsStorage.Voicemeeter.ApiPollingRateChanged += (_, val) => VoicemeeterApiClient.PollingRate = val;
 
         DpiHelper.Init();
         TrayIconManager.Init();
