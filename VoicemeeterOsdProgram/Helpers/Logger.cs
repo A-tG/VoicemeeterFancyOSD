@@ -5,7 +5,6 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Channels;
 using System.Threading.Tasks;
-using System.Windows.Documents;
 
 namespace AtgDev.Utils;
 
@@ -58,18 +57,19 @@ public class Logger : IDisposable, IAsyncDisposable
         get;
         set
         {
-            if (field is null && value.HasValue)
-            {
-                if (value is true)
-                {
-                    foreach (var m in m_messages)
-                    {
-                        Log(m);
-                    }
-                }
-                m_messages.Clear();
-            }
+            var prevVal = field;
             field = value;
+
+            if (prevVal.HasValue || value is not bool val) return;
+
+            if (val)
+            {
+                foreach (var m in m_messages)
+                {
+                    Log(m);
+                }
+            }
+            m_messages.Clear();
         }
     }
 
@@ -90,7 +90,7 @@ public class Logger : IDisposable, IAsyncDisposable
     {
         if (IsEnabled is false) return;
 
-        if (IsEnabled is true)
+        if (IsEnabled is null)
         {
             m_messages.Add(m);
         }
@@ -207,7 +207,6 @@ public class Logger : IDisposable, IAsyncDisposable
         m_messageChannel.Writer.Complete();
 
         m_disposed = true;
-
         GC.SuppressFinalize(this);
     }
 
@@ -218,8 +217,8 @@ public class Logger : IDisposable, IAsyncDisposable
         await (m_writer?.DisposeAsync() ?? ValueTask.CompletedTask);
         m_tokenSource.Cancel();
         m_tokenSource.Dispose();
+
         m_disposed = true;
-        
         GC.SuppressFinalize(this);
     }
 
