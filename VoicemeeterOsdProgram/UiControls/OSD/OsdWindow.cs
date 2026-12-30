@@ -1,8 +1,13 @@
 ﻿using AtgDev.Utils;
 using Microsoft.Win32;
+using MinHook;
 using System;
+using System.Diagnostics;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Windows;
+using System.Windows.Documents;
+using System.Windows.Interop;
 using System.Windows.Media.Animation;
 using TopmostApp.Interop;
 using VoicemeeterOsdProgram.Helpers;
@@ -12,7 +17,7 @@ using WpfScreenHelper;
 
 namespace VoicemeeterOsdProgram.UiControls.OSD;
 
-public class OsdWindow : WindowExt
+public partial class OsdWindow : WindowExt
 {
     public Logger Logger;
 

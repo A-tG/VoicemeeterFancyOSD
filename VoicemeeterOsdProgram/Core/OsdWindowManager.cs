@@ -50,7 +50,6 @@ public static partial class OsdWindowManager
         var win = new OsdWindow()
         {
             Content = osd,
-            //Activatable = false,
             Topmost = true,
             WindowStyle = WindowStyle.None,
             ResizeMode = ResizeMode.NoResize,
@@ -58,8 +57,11 @@ public static partial class OsdWindowManager
             AllowsTransparency = true,
             Background = new SolidColorBrush(Color.FromArgb(1, 0, 0, 0)),
             IsHiddenFromTasklist = true,
-            Title = "OsdWindow"
+            Activatable = false,
+            Title = "OsdWindow",
+            Logger = Globals.Logger
         };
+        win.Logger = Globals.Logger;
         win.CreateInBand(GetTopMostZBandID());
         m_window = win;
 
