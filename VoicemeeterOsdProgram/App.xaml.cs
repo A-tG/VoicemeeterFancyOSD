@@ -22,6 +22,17 @@ public partial class App : Application
         Current.DispatcherUnhandledException += OnUnhandledException;
     }
 
+    private static void LoggerSetup()
+    {
+        var o = OptionsStorage.Logger;
+        var l = Globals.Logger;
+
+        l.IsEnabled = o.Enabled;
+        l.MaxLogFiles = o.LogFilesMax;
+        o.EnabledChanged += (_, val) => l.IsEnabled = val;
+        o.LogFilesMaxChanged += (_, val) => l.MaxLogFiles = val;
+    }
+
     async void OnAppStartup(object sender, StartupEventArgs e)
     {
         var optionsTask = OptionsStorage.InitAsync();
@@ -39,6 +50,8 @@ public partial class App : Application
         UpdateManager.DefaultOS = System.Runtime.InteropServices.OSPlatform.Windows;
 
         await optionsTask;
+        LoggerSetup();
+
         var vmTask = VoicemeeterApiClient.InitAsync((int)OptionsStorage.Voicemeeter.InitializationDelay);
 
         if (OptionsStorage.Updater.CheckOnStartup)

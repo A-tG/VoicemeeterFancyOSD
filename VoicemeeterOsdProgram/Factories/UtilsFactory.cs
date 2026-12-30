@@ -80,17 +80,9 @@ public static class UtilsFactory
         Logger logger = null;
         try
         {
-            var o = OptionsStorage.Logger;
-
             var path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "logs");
             Directory.CreateDirectory(path);
-            logger = new(path)
-            { 
-                IsEnabled = o.Enabled,
-                MaxLogFiles = o.LogFilesMax
-            };
-            o.EnabledChanged += (_, val) => logger.IsEnabled = val;
-            o.LogFilesMaxChanged += (_, val) => logger.MaxLogFiles = val;
+            logger = new(path);
         }
         catch { }
         return logger;

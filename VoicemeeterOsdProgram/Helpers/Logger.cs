@@ -1,9 +1,11 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Channels;
 using System.Threading.Tasks;
+using System.Windows.Documents;
 
 namespace AtgDev.Utils;
 
@@ -18,30 +20,24 @@ public class Logger : IDisposable, IAsyncDisposable
         Debug
     }
 
-    public class Message
+    public class Message(string text, Logger.LogType t = Logger.LogType.Info)
     {
-        public Message(string text, LogType t = LogType.Info)
-        {
-            Text = text;
-            Type = t;
-            Timestamp = DateTime.Now;
-        }
+        public LogType Type { get; private set; } = t;
 
-        public LogType Type { get; private set; }
+        public string Text { get; private set; } = text;
 
-        public string Text { get; private set; }
-
-        public DateTime Timestamp { get; private set; }
+        public DateTime Timestamp { get; private set; } = DateTime.Now;
     }
 
     private Channel<Message> m_messageChannel = Channel.CreateUnbounded<Message>(new() {
         SingleReader = true,
-        SingleWriter = true
+        SingleWriter = false
     });
     private CancellationTokenSource m_tokenSource = new();
     private CancellationToken m_token;
     private StreamWriter m_writer;
     private uint m_maxLogs = 0;
+    private readonly List<Message> m_messages = [];
 
     public Logger(string folderPath)
     {
@@ -56,7 +52,27 @@ public class Logger : IDisposable, IAsyncDisposable
 
     public string FolderPath { get; }
 
-    public bool IsEnabled { get; set; } = false;
+    // using nullable for case when messages need to be logged but not yet determined will be Logger enabled or not
+    public bool? IsEnabled 
+    { 
+        get;
+        set
+        {
+            if (field is null && value.HasValue)
+            {
+                if (value is true)
+                {
+                    foreach (var m in m_messages)
+                    {
+                        Log(m);
+                    }
+                }
+                m_messages.Clear();
+            }
+            field = value;
+        }
+    }
+
 
     public uint MaxLogFiles
     { 
@@ -72,7 +88,12 @@ public class Logger : IDisposable, IAsyncDisposable
 
     public void Log(Message m)
     {
-        if (!IsEnabled) return;
+        if (IsEnabled is false) return;
+
+        if (IsEnabled is true)
+        {
+            m_messages.Add(m);
+        }
 
         m_messageChannel.Writer.TryWrite(m);
     }
