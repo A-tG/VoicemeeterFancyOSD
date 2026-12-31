@@ -93,6 +93,7 @@ public class Logger : IDisposable, IAsyncDisposable
         if (IsEnabled is null)
         {
             m_messages.Add(m);
+            return;
         }
 
         m_messageChannel.Writer.TryWrite(m);
@@ -199,6 +200,7 @@ public class Logger : IDisposable, IAsyncDisposable
 
     private bool m_disposed = false;
 
+    // review both Dispose methods for serious use, ok just for 1 always active logger
     public void Dispose()
     {
         if (m_disposed) return;
