@@ -61,7 +61,6 @@ public static partial class OsdWindowManager
             Title = "OsdWindow",
             Logger = Globals.Logger
         };
-        win.Logger = Globals.Logger;
         win.CreateInBand(GetTopMostZBandID());
         m_window = win;
 
