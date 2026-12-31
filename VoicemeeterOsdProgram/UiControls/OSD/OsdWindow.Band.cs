@@ -39,7 +39,7 @@ public partial class OsdWindow
 
         if (zBand == ZBandID.Default || zBand == ZBandID.Desktop)
         {
-            Logger?.Log($"Zband is {zBand}, {(int)zBand}. Standard window creation.");
+            Logger?.Log($"Zband is {zBand}, {(int)zBand}. Standard window creation. Usual topmost functionality. Consider starting program with VoicemeeterFancyOsdHost.exe");
             return;
         }
 
@@ -50,11 +50,11 @@ public partial class OsdWindow
         m_zband = zBand;
         try
         {
-            Logger?.Log($"Creating window '{Title}' with Zband: {zBand}, {(int)zBand}");
+            Logger?.Log($"Creating window '{Title}' with Zband: {zBand}, {(int)zBand}. Extended topmost functionality");
             // creates window without showing
             var hwnd = new WindowInteropHelper(this).EnsureHandle();
             m_inBandCreated = true;
-            Logger?.Log($"Created, hwnd {hwnd}");
+            Logger?.Log($"Created {Title}' hwnd {hwnd}");
         }
         catch (Exception e)
         {
