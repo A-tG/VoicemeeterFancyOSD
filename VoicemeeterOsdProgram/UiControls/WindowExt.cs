@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Reflection.Metadata;
 using System.Windows;
 using System.Windows.Interop;
 using TopmostApp.Interop;
@@ -23,7 +24,8 @@ public class WindowExt : Window
         {
             SetValue(IsClickThroughProperty, value);
             if (!IsLoaded) return;
-            ToggleClickThrough(true);
+
+            ToggleClickThrough(value);
         }
     }
 
@@ -36,7 +38,39 @@ public class WindowExt : Window
         {
             SetValue(IsHiddenFromTasklistProperty, value);
             if (!IsLoaded) return;
+
             ToggleHideFromTasklist(value);
+        }
+    }
+
+    public static readonly DependencyProperty ActivatableProperty =
+    DependencyProperty.Register(
+        nameof(Activatable),
+        typeof(bool),
+        typeof(BandWindow),
+        new PropertyMetadata(false, OnActivatablePropertyChanged));
+
+    public bool Activatable
+    {
+        get => (bool)GetValue(ActivatableProperty);
+        set => SetValue(ActivatableProperty, value);
+    }
+
+    private static void OnActivatablePropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        if (d is BandWindow bandWindow)
+        {
+            if (bandWindow.HasSourceCreated)
+            {
+                if ((bool)e.NewValue)
+                {
+                    ApplyWindowStyles(bandWindow.Handle, wsEXToRemove: ExtendedWindowStyles.WS_EX_NOACTIVATE);
+                }
+                else
+                {
+                    ApplyWindowStyles(bandWindow.Handle, wsEXToAdd: ExtendedWindowStyles.WS_EX_NOACTIVATE);
+                }
+            }
         }
     }
 
@@ -52,6 +86,7 @@ public class WindowExt : Window
     {
         var hWnd = Hwnd;
         if (hWnd == IntPtr.Zero) return;
+
         int styles = GetWindowLongPtr(hWnd, (int)GetWindowLongFields.GWL_EXSTYLE).ToInt32();
         if (isEnable)
         {
@@ -72,6 +107,7 @@ public class WindowExt : Window
     {
         var hWnd = Hwnd;
         if (hWnd == IntPtr.Zero) return;
+
         int styles = GetWindowLongPtr(hWnd, (int)GetWindowLongFields.GWL_EXSTYLE).ToInt32();
         if (isEnable)
         {
