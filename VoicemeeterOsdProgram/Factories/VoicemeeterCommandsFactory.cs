@@ -22,6 +22,12 @@ public static class VoicemeeterCommandsFactory
 
     public static string Limiter(int i) => GetCommandHead(i, StripType.Input) + "Limit";
 
+    public static string Compressor(int i) => GetCommandHead(i, StripType.Input) + "Comp";
+
+    public static string Gate(int i) => GetCommandHead(i, StripType.Input) + "Gate";
+
+    public static string Denoiser(int i) => GetCommandHead(i, StripType.Input) + "Denoiser";
+
     private static string GetCommandHead(int i, StripType type = StripType.Input)
     {
         return type switch

@@ -14,6 +14,9 @@ public class StripElementsListViewViewModel : PopupButtonViewModel
         { StripElements.EQ, "EQ Button" },
         { StripElements.Buses, "Buses select" },
         { StripElements.Fader, "Fader (gain slider)" },
-        { StripElements.Limiter, "Limiter slider" }
+        { StripElements.Limiter, "Limiter slider" },
+        { StripElements.Compressor, "Compressor" },
+        { StripElements.Gate, "Gate" },
+        { StripElements.Denoiser, "Denoiser" }
     };
 }

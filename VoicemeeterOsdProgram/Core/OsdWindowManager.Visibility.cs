@@ -63,6 +63,13 @@ partial class OsdWindowManager
         {
             strip.LimiterCont.Visibility = Visibility.Visible;
         }
+        foreach (EffectContainer effect in strip.EffectsContainer.Children)
+        {
+            if (effect.IsAlwaysVisible())
+            {
+                effect.Visibility = Visibility.Visible;
+            }
+        }
     }
 
     private static void ApplyVisibilityToOsdElements(Visibility vis)
@@ -75,6 +82,10 @@ partial class OsdWindowManager
             strip.Visibility = vis;
             strip.FaderCont.Visibility = vis;
             strip.LimiterCont.Visibility = vis;
+            foreach (EffectContainer effect in strip.EffectsContainer.Children)
+            {
+                effect.Visibility = vis;
+            }
             foreach (ButtonContainer btnCont in strip.BusBtnsContainer.Children)
             {
                 btnCont.Visibility = vis;
