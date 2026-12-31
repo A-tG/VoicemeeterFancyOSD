@@ -43,37 +43,6 @@ public class WindowExt : Window
         }
     }
 
-    public static readonly DependencyProperty ActivatableProperty =
-    DependencyProperty.Register(
-        nameof(Activatable),
-        typeof(bool),
-        typeof(BandWindow),
-        new PropertyMetadata(false, OnActivatablePropertyChanged));
-
-    public bool Activatable
-    {
-        get => (bool)GetValue(ActivatableProperty);
-        set => SetValue(ActivatableProperty, value);
-    }
-
-    private static void OnActivatablePropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
-    {
-        if (d is BandWindow bandWindow)
-        {
-            if (bandWindow.HasSourceCreated)
-            {
-                if ((bool)e.NewValue)
-                {
-                    ApplyWindowStyles(bandWindow.Handle, wsEXToRemove: ExtendedWindowStyles.WS_EX_NOACTIVATE);
-                }
-                else
-                {
-                    ApplyWindowStyles(bandWindow.Handle, wsEXToAdd: ExtendedWindowStyles.WS_EX_NOACTIVATE);
-                }
-            }
-        }
-    }
-
     public IntPtr Hwnd => new WindowInteropHelper(this).Handle;
 
     private void OnLoad(object sender, RoutedEventArgs e)
