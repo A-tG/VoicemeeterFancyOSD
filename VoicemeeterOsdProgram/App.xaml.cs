@@ -70,7 +70,10 @@ public partial class App : Application
 
         Globals.Logger?.Log("Program initialized");
 
-        await CheckProgramDirectoryIOAsync();
+        if (Globals.IsPortable)
+        {
+            await CheckProgramDirectoryIOAsync();
+        }
     }
 
     private async Task CheckProgramDirectoryIOAsync()
