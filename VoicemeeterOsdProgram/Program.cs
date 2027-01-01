@@ -68,7 +68,7 @@ public class Program
         try
         {
             var ex = e.ExceptionObject as Exception;
-            var path = AppDomain.CurrentDomain.BaseDirectory + @"\crashes";
+            var path = Globals.UserDataPath + @"\crashes";
             var filePath = path + @$"\crash {DateTime.Now:dd-MM-yyyy HH-mm-ss}.log";
             if (!Directory.Exists(path))
             {
