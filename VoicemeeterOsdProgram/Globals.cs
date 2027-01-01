@@ -22,7 +22,11 @@ public static class Globals
         {
             if (IsPortable) return AppDomain.CurrentDomain.BaseDirectory;
 
-            var p = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "VoicemeeterFancyOSD");
+            var name = "VoicemeeterFancyOSD";
+#if DEBUG
+            name += "_DEBUG";
+#endif
+            var p = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), name);
             // program probably should crash if in non-portable mode cant access folder in appdata
             return Directory.CreateDirectory(p).FullName;
         }
