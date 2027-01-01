@@ -22,14 +22,9 @@ public class UpdaterViewModel : BaseViewModel
         Done
     }
 
-    private double m_progressVal = 0;
-    private State m_state;
-    private string m_progressText = "", m_infoText, m_relNotes, m_buttonText = "Check for Updates";
-    private bool m_isEnabled = true, m_isInProgress = false, m_isRelNotesEnabled;
-
     public UpdaterViewModel()
     {
-        m_infoText = $"Press '{m_buttonText}'...";
+        InfoText = $"Press '{ButtonText}'...";
         CurrentState = State.Initial;
         if (UpdateManager.LastResult == UpdaterResult.NewVersionFound)
         {
@@ -42,70 +37,70 @@ public class UpdaterViewModel : BaseViewModel
 
     public double ProgressValue
     {
-        get => m_progressVal;
+        get;
         set
         {
-            m_progressVal = value;
+            field = value;
             OnPropertyChanged();
         }
-    }
+    } = 0;
 
     public string ProgressText
     {
-        get => m_progressText;
+        get;
         set
         {
-            m_progressText = value;
+            field = value;
             OnPropertyChanged();
         }
-    }
+    } = "";
 
     public string InfoText
     {
-        get => m_infoText;
+        get;
         set
         {
-            m_infoText = value;
+            field = value;
             OnPropertyChanged();
         }
     }
 
     public string ButtonText
     {
-        get => m_buttonText;
+        get;
         set
         {
-            m_buttonText = value;
+            field = value;
             OnPropertyChanged();
         }
-    }
+    } = "Check for Updates";
 
     public bool IsInProgress
     {
-        get => m_isInProgress;
+        get;
         set
         {
-            m_isInProgress = value;
+            field = value;
             OnPropertyChanged();
         }
-    }
+    } = false;
 
     public bool IsEnabled
     {
-        get => m_isEnabled;
+        get;
         set
         {
-            m_isEnabled = value;
+            field = value;
             OnPropertyChanged();
         }
     }
 
     public bool IsRelNotesEnabled
     {
-        get => m_isRelNotesEnabled;
+        get;
         set
         {
-            m_isRelNotesEnabled = value;
+            field = value;
             if (value)
             {
                 RelNotes = string.IsNullOrEmpty(UpdateManager.LatestRelease?.Body) ? 
@@ -118,10 +113,10 @@ public class UpdaterViewModel : BaseViewModel
 
     public string RelNotes
     {
-        get => m_relNotes;
+        get;
         set
         {
-            m_relNotes = value;
+            field = value;
             OnPropertyChanged();
         }
     }
@@ -129,10 +124,10 @@ public class UpdaterViewModel : BaseViewModel
 
     private State CurrentState
     {
-        get => m_state;
+        get;
         set
         {
-            m_state = value;
+            field = value;
             bool isEnabled = true;
             switch (value)
             {
@@ -157,7 +152,15 @@ public class UpdaterViewModel : BaseViewModel
 #else
                     InfoText = $"New version available: {UpdateManager.LatestVersion}";
 #endif
-                    ButtonText = "Update";
+                    if (Globals.IsPortable)
+                    {
+                        ButtonText = "Update";
+                    } else
+                    {
+                        isEnabled = false;
+                        ButtonText = "Unavailable";
+                        InfoText = "Can't update not portable version";
+                    }
                     break;
                 case State.Downloading:
                 case State.Extracting:
