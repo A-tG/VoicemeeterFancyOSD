@@ -80,7 +80,7 @@ public static class UtilsFactory
         Logger logger = null;
         try
         {
-            var path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "logs");
+            var path = Path.Combine(Globals.UserDataPath, "logs");
             Directory.CreateDirectory(path);
             logger = new(path);
         }
