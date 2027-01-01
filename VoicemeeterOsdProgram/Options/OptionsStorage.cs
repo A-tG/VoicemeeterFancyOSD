@@ -31,7 +31,18 @@ public static class OptionsStorage
     private static Dispatcher m_disp;
     private static Dictionary<string, OptionsBase> m_sectionsOptions;
 
-    public static string ConfigFolder { get; } = Path.Combine(Globals.UserDataPath, "config");
+    public static string ConfigFolder
+    {
+        get
+        {
+            var p = Path.Combine(Globals.UserDataPath, "config");
+            try
+            {
+                p = Directory.CreateDirectory(p).FullName;
+            } catch { }
+            return p;
+        }
+    }
 
     public static string ConfigFilePath { get; } = Path.Combine(ConfigFolder, "config.ini");
 
